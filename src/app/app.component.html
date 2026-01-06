@@ -1,0 +1,61 @@
+<div class="min-h-screen flex flex-col bg-gray-50 text-gray-900 font-sans">
+  
+  <!-- Navigation -->
+  <nav class="bg-gray-900 text-white shadow-lg sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-extrabold tracking-tight text-yellow-500 hover:text-yellow-400 transition duration-300">
+        CassiDi<span class="text-white">.</span>
+      </a>
+      
+      <div class="hidden md:flex space-x-8">
+        <a href="#" class="hover:text-yellow-400 transition font-medium">Inicio</a>
+        <a href="#" class="hover:text-yellow-400 transition font-medium">Productos</a>
+        <a href="#" class="hover:text-yellow-400 transition font-medium">Nosotros</a>
+        <a href="#" class="hover:text-yellow-400 transition font-medium">Contacto</a>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <button class="bg-yellow-500 text-gray-900 px-5 py-2 rounded-full font-bold hover:bg-yellow-400 transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+          Tienda
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-white text-lg font-bold mb-4">CassiDi Hardware</h3>
+        <p class="text-sm">Tornillería especializada y herramientas de alta calidad para profesionales.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Enlaces</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="#" class="hover:text-white transition">Catálogo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Contacto</h4>
+        <ul class="space-y-2 text-sm">
+          <li>info@cassidi.com</li>
+          <li>+1 234 567 890</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Boletín</h4>
+        <input type="email" placeholder="Tu correo" class="w-full bg-gray-800 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500">
+      </div>
+    </div>
+    <div class="container mx-auto px-6 mt-8 pt-8 border-t border-gray-800 text-center text-xs">
+      &copy; 2026 CassiDi Tornillería. Todos los derechos reservados.
+    </div>
+  </footer>
+
+</div>

@@ -24,8 +24,8 @@ import { CommonModule } from '@angular/common';
 
       <!-- Desktop Actions -->
       <div class="hidden md:flex items-center gap-4">
-        <button class="text-gray-500 hover:text-amber-600 font-medium transition-colors">Login</button>
-        <button class="bg-gray-900 text-white px-5 py-2 rounded-lg hover:bg-gray-800 transition-colors font-medium text-sm">Registro</button>
+        <a routerLink="/login" class="text-gray-500 hover:text-amber-600 font-medium transition-colors cursor-pointer">Login</a>
+        <a routerLink="/register" class="bg-gray-900 text-white px-5 py-2 rounded-lg hover:bg-gray-800 transition-colors font-medium text-sm cursor-pointer">Registro</a>
       </div>
 
       <!-- Mobile Menu Button (Hamburger) -->

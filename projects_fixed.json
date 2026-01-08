@@ -1,0 +1,39 @@
+﻿{
+  "status": "success",
+  "result": [
+    {
+      "projectId": "car-wash-app-6b0d2",
+      "projectNumber": "315341980530",
+      "displayName": "car-wash-app",
+      "name": "projects/car-wash-app-6b0d2",
+      "resources": {
+        "hostingSite": "car-wash-app-6b0d2"
+      },
+      "state": "ACTIVE",
+      "etag": "1_d91b6560-ea49-423b-a46c-a74721c9ff65"
+    },
+    {
+      "projectId": "cassidi-app",
+      "projectNumber": "998590203544",
+      "displayName": "cassidi-app",
+      "name": "projects/cassidi-app",
+      "resources": {
+        "hostingSite": "cassidi-app"
+      },
+      "state": "ACTIVE",
+      "etag": "1_b525cadd-152b-4c60-bdf4-946ab8aab2b4"
+    },
+    {
+      "projectId": "empleados-4b849",
+      "projectNumber": "5045293213",
+      "displayName": "Empleados",
+      "name": "projects/empleados-4b849",
+      "resources": {
+        "hostingSite": "empleados-4b849",
+        "locationId": "northamerica-northeast1"
+      },
+      "state": "ACTIVE",
+      "etag": "1_8a19f8e1-3f96-4159-9381-df4698ed437d"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 export const environment = {
     production: false,
     firebase: {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-        projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT_ID.appspot.com",
-        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-        appId: "YOUR_APP_ID"
+        apiKey: "AIzaSyDkYSPQKMSVeqdY9kQ5houRfy93LoNJoGI",
+        authDomain: "cassidi-app.firebaseapp.com",
+        projectId: "cassidi-app",
+        storageBucket: "cassidi-app.firebasestorage.app",
+        messagingSenderId: "998590203544",
+        appId: "1:998590203544:web:5e7dcb5d3e981c0d66f2ed"
     }
 };

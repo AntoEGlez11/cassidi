@@ -40,8 +40,8 @@ import { AuthService } from '../../../services/auth.service';
         </div>
 
         <!-- Right Side: Form -->
-        <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
-            <div class="w-full max-w-md bg-white p-10 rounded-3xl shadow-xl border border-gray-100">
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-4 md:p-8 bg-gray-50">
+            <div class="w-full max-w-md bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-gray-100">
                 
                 <div class="text-center mb-8">
                     <h3 class="text-3xl font-black text-gray-900 mb-2">Crear Cuenta Comercial</h3>

@@ -36,8 +36,8 @@ import { AuthService } from '../../../services/auth.service';
         </div>
 
         <!-- Right Side: Form -->
-        <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
-            <div class="w-full max-w-md bg-white p-10 rounded-3xl shadow-xl border border-gray-100">
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-4 md:p-8 bg-gray-50">
+            <div class="w-full max-w-md bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-gray-100">
                 
                 <div class="text-center mb-10">
                     <h3 class="text-3xl font-black text-gray-900 mb-2">Bienvenido de nuevo</h3>
@@ -45,6 +45,23 @@ import { AuthService } from '../../../services/auth.service';
                 </div>
 
                 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+                    
+                    <!-- Mensaje de Error Visible -->
+                    <div *ngIf="errorMessage" class="bg-red-50 border-l-4 border-red-500 p-4 mb-4 rounded-r shadow-sm">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-red-700 font-medium">
+                                    {{ errorMessage }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-2">Correo Corporativo</label>
                         <div class="relative group">
@@ -118,17 +135,28 @@ export class LoginComponent {
     });
 
     isLoading = false;
+    errorMessage: string | null = null;
 
     async onSubmit() {
         if (this.loginForm.valid) {
             this.isLoading = true;
+            this.errorMessage = null; // Limpiar errores previos
             const { email, password } = this.loginForm.value;
             try {
                 await this.auth.login(email!, password!);
                 this.router.navigate(['/dashboard']);
-            } catch (error) {
+            } catch (error: any) {
                 console.error(error);
-                alert('Error al iniciar sesión. Verifica tus credenciales.');
+
+                // Mapeo básico de errores de Firebase
+                if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+                    this.errorMessage = 'Credenciales incorrectas. Verifica tu correo y contraseña.';
+                } else if (error.code === 'auth/too-many-requests') {
+                    this.errorMessage = 'Demasiados intentos fallidos. Intenta más tarde.';
+                } else {
+                    this.errorMessage = 'Error al iniciar sesión: ' + (error.code || error.message);
+                }
+
             } finally {
                 this.isLoading = false;
             }

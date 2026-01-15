@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { Firestore, collection, collectionData } from '@angular/fire/firestore';
-import { Observable, of } from 'rxjs';
+import { Firestore, collection, addDoc, updateDoc, deleteDoc, doc, query, onSnapshot } from '@angular/fire/firestore';
+import { Observable, tap } from 'rxjs';
 import { Product } from '../models/product.model';
 
 @Injectable({
@@ -8,7 +8,6 @@ import { Product } from '../models/product.model';
 })
 export class ProductService {
     private firestore = inject(Firestore);
-    private productsCollection = collection(this.firestore, 'products');
 
     // Datos locales de respaldo/iniciales
     private mockProducts: Product[] = [
@@ -49,7 +48,36 @@ export class ProductService {
     constructor() { }
 
     getProducts(): Observable<Product[]> {
-        // Retorna un Observable de la colección 'products' en Firestore
-        return collectionData(this.productsCollection, { idField: 'id' }) as Observable<Product[]>;
+        const productsCollection = collection(this.firestore, 'products');
+        const q = query(productsCollection);
+
+        return new Observable<Product[]>((observer) => {
+            const unsubscribe = onSnapshot(q, (snapshot) => {
+                const products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
+                console.log('🔥 Firestore: Productos recibidos', products.length);
+                observer.next(products);
+            }, (error) => {
+                console.error('🔥 Firestore Error:', error);
+                observer.error(error);
+            });
+            return () => unsubscribe();
+        });
+    }
+
+    addProduct(product: Product): Promise<any> {
+        const productsCollection = collection(this.firestore, 'products');
+        const { id, ...data } = product;
+        return addDoc(productsCollection, data);
+    }
+
+    updateProduct(product: Product): Promise<any> {
+        const productDoc = doc(this.firestore, `products/${product.id}`);
+        const { id, ...data } = product;
+        return updateDoc(productDoc, data as any);
+    }
+
+    deleteProduct(id: string): Promise<any> {
+        const productDoc = doc(this.firestore, `products/${id}`);
+        return deleteDoc(productDoc);
     }
 }

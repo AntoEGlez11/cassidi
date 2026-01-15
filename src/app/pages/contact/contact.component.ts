@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="min-h-screen bg-gray-50 pt-24 px-6 flex flex-col items-center">
+    <div class="min-h-screen bg-gray-50 pt-24 px-6 pb-24 flex flex-col items-center">
       
       <div class="max-w-4xl w-full">
         <!-- Header -->
@@ -19,7 +19,7 @@ import { CommonModule } from '@angular/common';
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-gray-900">
            
            <!-- Info -->
-           <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+           <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-gray-100">
               <h3 class="text-2xl font-bold mb-6">Información Directa</h3>
               
               <div class="space-y-6">
@@ -58,7 +58,7 @@ import { CommonModule } from '@angular/common';
            </div>
 
            <!-- Form -->
-           <div class="bg-gray-800 p-8 rounded-3xl shadow-2xl text-white relative overflow-hidden">
+           <div class="bg-gray-800 p-6 md:p-8 rounded-3xl shadow-2xl text-white relative overflow-hidden">
               <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full -mr-8 -mt-8"></div>
               
               <h3 class="text-2xl font-bold mb-6 relative z-10">Envíanos un mensaje</h3>

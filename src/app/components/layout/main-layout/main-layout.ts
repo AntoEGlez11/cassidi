@@ -7,15 +7,14 @@ import { Header } from '../header/header';
   standalone: true,
   imports: [RouterOutlet, Header],
   template: `
-    <!-- Contenedor Principal: Pantalla completa, SIN scroll -->
-    <div class="relative h-screen w-screen overflow-hidden bg-gray-50 flex flex-col">
+    <!-- Contenedor Principal: Altura mínima de pantalla, permitiendo scroll -->
+    <div class="relative min-h-screen w-full bg-gray-50 flex flex-col">
       
       <!-- Top Fixed Header -->
       <app-header />
 
       <!-- Area de Contenido Central (Con padding-top para compensar header) -->
-      <!-- OJO: overflow-hidden para asegurar que NO haya scroll global -->
-      <main class="flex-grow w-full h-full pt-16 overflow-hidden relative">
+      <main class="flex-grow w-full relative pt-16">
          <router-outlet />
       </main>
 
